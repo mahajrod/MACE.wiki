@@ -3,8 +3,10 @@
 Cactus-based pipeline for detection and visualization of synteny blocks via whole genome alignment (WGA) 
 
 ## Required software
+
 1. Progressive cactus
 2. HalToo
+
 ##Stages:
 
 ###I. Check input assemblies
