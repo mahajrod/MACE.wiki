@@ -6,8 +6,9 @@ Cactus-based pipeline for detection and visualization of synteny blocks via whol
 | Tools | Source | Description | Comment |
 |-----| --- | --- | --- |
 | Windowmasker | conda | | part of blast package |
-| TRF | conda |||
-| RepeatMasker | conda ||
+| TRF | conda | | |
+| RepeatMasker | conda | | |
+| BUSCOclade | github | | https://github.com/tomarovsky/BuscoClade |
 | Progressive Cactus| | | docker-based installation prefered |
 | HalToolkit| conda | | |
 | MAVR | conda || availavable from channel **mahajrod** |
@@ -23,7 +24,7 @@ Probably, it is an overcare, but both Cactus and halToolkit may inherit old code
 ### II. Mask the assemblies
 Absolute minima is Windowmasker + TRF, but adding RepeatMasker is highly recommended too.
 
-MAVR package has a script which runs all three tools, converts and combines output of all three into gff and produces masked assembly.
+MAVR package has a script which runs all three tools, converts and combines output of all into a single gff and produces masked assembly.
 
 **Usage**:
 ```
@@ -34,10 +35,33 @@ annotate_repeats_for_wga.py -i <input_fasta>  -s <taxon> -p <output_prefix> -t <
 
     -s     -    taxa for RepeatMasker, for example, carnivora
 
-Recommended CPU number: 40 
+**Recommended CPU number** : 40 
 **Running time** : for usual mammalian genome (2.5 Gbp) - 8-24 hours per genome, without Repeat masker - 2-4 h
 
 ### III.  Reconstruct phylogenetic tree
 
 You could also use a precalculated tree. It should be a rooted and completely resolved (no three- or multifurcations) tree.
-Progressive Cactus in theory could work with not unresolved tree, but it will significantly increase running time. Cactus start from aligning adjacent leaves and reconstruct an ancestral genome, corresponding to closest node the internal node. If internal node has more than two descendant, it will do all-vs-all pairwise alignments before reconstruction. Next, procedure is repeated by following the tree till the root node. So for completely resolved tree with **N** leaves it will require **N-1** pairwise alignments, for completely unresolved - **N\*(N-1)/2**
+Progressive Cactus in theory could work with not unresolved tree, but it will significantly increase running time. Cactus start from aligning adjacent leaves and reconstruct an ancestral genome, corresponding to closest node the internal node. If internal node has more than two descendant, it will do all-vs-all pairwise alignments before reconstruction. Next, procedure is repeated by following the tree till the root node. So for completely resolved tree with **N** leaves it will require **N-1** pairwise alignments, for completely unresolved - **N\*(N-1)/2**, respectively.
+
+**Recommended tool** : BUSCOclade. It is a snakemake pipeline, so it installs all dependencies automatically and is able to use cluster. Input is just a set of fasta files with the assemblies. For fast tree use mafft alignment mode, for more precise - prank, respectively.
+
+Recommended CPU number: use cluster 
+
+**Usage**:
+
+   follow the README in the github repo
+
+**Running time** : 8-24 h per genome to run BUSCO, 5-12 h to run mafft or up to week to run prank (depends on number of genomes), up to 24 h to reconstruct the tree 
+
+#### IV.  Run progressive cactus
+
+    I recommend to run cactus on a single machine with 70+ CPUs. Theoretically,you could generate all the commands and then run them on cluster, but I know no successes on it. During run cactus does a lot of IO on disk, and for mammalian-sized genome it require around 1-1.5 Tb space. By default it uses system temp folder. So if your machine doesn't have enough space change it via environment variables. 
+
+**Usage**:
+
+   Docker image is highly recommended. It seems to be much faster than standalone cactus, and you will avoid all the dependency hell.
+   I prefer to open container in interactive mode and then run the cactus command manually. Additional advantage of the container is that also includes haltoolkit
+
+
+
+
