@@ -164,7 +164,7 @@ parallel -j 35 < halsynteny_all_vs_all.cmds
 
 **Recommended CPU number** : 35+, for big alignments it is limited by the RAM
 **Recommended RAM per job** : Highly dependent on number of the genomes, size of chromosomes and phylogenetic distance between query and target
-**Running time** : 12-24 h per genome of mammalian size
+**Running time** : highly depends on size of genomes, phylogenetic distance and query chromosome size.
 
 **Output**: .psl file with synteny blocks in case of unparalled run, or set of them if halSynteny was run on individual query scaffolds. Do not forget to merge them. Via *cat* for example
 
