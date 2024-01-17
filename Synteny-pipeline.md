@@ -10,7 +10,7 @@ Cactus-based pipeline for detection and visualization of synteny blocks via whol
 | Progressive Cactus| | | docker-based installation preffered |
 | HalToolkit| | | |
 | MACE ||||
-| Chromodotter |||
+| Chromodotter ||||
 
 ## Stages:
 
