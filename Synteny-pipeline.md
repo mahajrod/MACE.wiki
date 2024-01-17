@@ -10,7 +10,7 @@ Cactus-based pipeline for detection and visualization of synteny blocks via whol
 | RepeatMasker | conda | | |
 | BUSCOclade | github | | https://github.com/tomarovsky/BuscoClade |
 | Progressive Cactus| | | docker-based installation prefered |
-| HalToolkit| conda | | |
+| HalToolkit| conda? | | |
 | MAVR | conda || availavable from channel **mahajrod** |
 | MACE | conda || availavable from channel **mahajrod** |
 | Chromodotter | conda|| availavable from channel **mahajrod** |
@@ -60,7 +60,7 @@ Recommended CPU number: use cluster
 **Usage**:
 
    Docker image is highly recommended. It seems to be much faster than standalone cactus, and you will avoid all the dependency hell.
-   I prefer to open container in interactive mode and then run the cactus command manually. Additional advantage of the container is that also includes haltoolkit.
+   I prefer to open container in interactive mode and then run the cactus command manually. Additional advantage of the container is that also includes halToolkit.
 
 ```
 
@@ -94,19 +94,81 @@ vulpes_lagopus  genomes/vulpes_lagopus.renamed.1000plus.fasta
 vulpes_vulpes   genomes/vulpes_vulpes.renamed.1000plus.fasta
 ```
 
+First line should contain a rooted tree in newick format. Next lines - genome labels and paths to the fasta files. Fastas must be uncompressed.
+
 **Output**: .hal file with the alignment 
 
 ### V. Extraction of synteny blocks
 
+halSynteny is a tool designed specially to extract synteny blocks from WGA in .hal format.
+It can extract synteny blocks for any pair of the genomes including the reconstructed ancestral ones. In pair one genome is query, second - target. It is single threaded and sometimes might be very slow. I know the cases when it was running for two-three weeks on .hal with 28 genomes. Fortunately, it allows parallelization by query genome scaffolds, i.e. you could run it independently for each query scaffold. However, it consumes a lot of memory. It is difficult to predict the RAM usage, but it is dependent on the size of alignment, distance between genomes and size of query chromosomes. For example, for machine with 768 GB RAM, alignment with 28 genomes , and longest chromosome of 350 Mbp it was safe to run no more 35 halSynteny jobs simultaneously.
+I prefer to generate list of commands for each scaffold of query and then run it using parallel. To reduce the number of commands you can avoid scaffold shorter than 10 kbp, and scaffolds shorter 1 kbp definitely must be filtered out. 
 
 
 **Usage**:
+1. if you wish to run halSynteny in single threaded mode for all your input genomes one by one:
+```
+> halsynteny_canidae2.cmds; 
+SPECIES_LIST=(AHD_hap1 AHD_hap2 AHD_dnazoo basenji_UNSW-BAS-2019 basenji_MUID185726 boxer_canFam6 boxer_canFam3.1 great_dane GSD_canFam4 wolf dingo_alpine dingo labrador); 
+for TARGET in ${SPECIES_LIST[@]}; 
+    do 
+    SPECIES_LIST=(${SPECIES_LIST[@]:1}); 
+    for QUERY in ${SPECIES_LIST[@]}; 
+        do 
+        if [ "${TARGET}" = "${QUERY}" ]; 
+            then 
+            echo "Skipping self alignment"; 
+            else 
+            echo "halSynteny --maxAnchorDistance 50000 --minBlockSize 50000 --queryGenome ${QUERY} --targetGenome ${TARGET}  canidae2.hal ${QUERY}.to.${TARGET}.anchor50000.block50000.psl" >>  halsynteny_canidae2.cmds; 
+            fi;  
+         done; 
+    done
+
+parallel -j <thread_number> < halsynteny_canidae2.cmds
+```
+
+2. if you wish to run halSynteny with parallelization for all your input genomes (you will need to generate a .len files in advance for each genome. .len file is a TAB separated file with two columns - scaffold id and scaffold length):
+```
+> halsynteny_all_vs_all.cmds ;
+
+for TARGET in cryptoprocta_ferox felis_catus mirounga_angustirostris phoca_largha phoca_vitulina halichoerus_grypus pusa_sibirica erignathus_barbatus odobenus_rosmarus ailurus_fulgens aonyx_cinereus lutra_lutra enhydra_lutris lontra_canadensis pteronura_brasiliensis mustela_nigripes mustela_putorius_furo neogale_vison martes_flavigula martes_martes martes_zibellina bassariscus_astutus meles_meles procyon_lotor nasua_narica potos_flavus homo_sapiens canis_familiaris;
+do
+        mkdir -p all_vs_all/${TARGET};
+        for QUERY in cryptoprocta_ferox felis_catus mirounga_angustirostris phoca_largha phoca_vitulina halichoerus_grypus pusa_sibirica erignathus_barbatus odobenus_rosmarus ailurus_fulgens aonyx_cinereus lutra_lutra enhydra_lutris lontra_canadensis pteronura_brasiliensis mustela_nigripes mustela_putorius_furo neogale_vison martes_flavigula martes_martes martes_zibellina bassariscus_astutus meles_meles procyon_lotor nasua_narica potos_flavus homo_sapiens martes_foina;
+        do
+                if [ "${TARGET}" = "${QUERY}" ];
+                then
+                        echo "Skipping self alignment";
+                else
+                        mkdir all_vs_all/${TARGET}/${QUERY};
+                        for SCAF in `awk '{if ($2 >=10000) print $1}' /media/eternus3/skliver/mustelidae/cactus/genomes/len/${QUERY}*`;
+                        do
+
+                                echo "halSynteny --maxAnchorDistance 50000 --minBlockSize 50000 --queryGenome ${QUERY} --targetGenome ${TARGET} --queryChromosome ${SCAF}  mustpinpro.v5.hal all_vs_all/${TARGET}/${QUERY}/${SCAF}.${QUERY}.to.${TARGET}.anchor50000.block50000.psl" >>  halsynteny_all_vs_all.cmds;
+                        done
+                fi;
+        done;
+done
+
+parallel -j 35 < halsynteny_all_vs_all.cmds
+```
 
 
+**Options** :
+
+    --maxAnchorDistance       - maximal distance between anchors (~sublocks) to merge
+    --minBlockSize            - minimal size of a synteny blocks
+
+   You can increase this number, but the fine structure will be lost.
 
 
-**Recommended CPU number** : 35
-**Recommended RAM per job** : Highly dependent on number of the genomes and size of chromosomes
+**Recommended CPU number** : 35+, for big alignments it is limited by the RAM
+**Recommended RAM per job** : Highly dependent on number of the genomes, size of chromosomes and phylogenetic distance between query and target
 **Running time** : 12-24 h per genome of mammalian size
 
+**Output**: .psl file with synteny blocks in case of unparalled run, or set of them if halSynteny was run on individual query scaffolds. Do not forget to merge them. Via *cat* for example
+
+### VI. Pairwise visualization via dotplot (only two species per plot)
+### VII. Visualization vs reference (many species vs one)
+### VIII. Visualization in chain (many species)
 
