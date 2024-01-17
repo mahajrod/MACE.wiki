@@ -69,7 +69,44 @@ cactus jobStore <config_file> <output_hal> --maxCores 100 --defaultMemory 10Gi -
 
 ```
 **Recommended CPU number** : 70-100
+
 **Running time** : 12-24 h per genome of mammalian size
 
+**Example of Cactus config file** :
+
+```
+((felis_catus:0.04823724,(((((nyctereutes_procyonoides_china:0.00030531,nyctereutes_procyonoides:0.00032296):0.00476368,(vulpes_lagopus:0.0015788,(vulpes_vulpes:0.00145739,(vulpes_ferrilata:0.00000001,vulpes_corsac:0.00000001):0.00133068):0.000308):0.00350066):0.00029636,otocyon_megalotis:0.00545699):0.00017181,(((((canis_lupus_dingo:0.0001507,canis_lupus_dingo_alp:0.00016731):0.00021624,canis_lupus_familiaris:0.00034404):0.00014479,canis_lupus_orion:0.00035417):0.00117847,lycaon_pictus:0.00205181):0.0005135,chrysocyon_brachyurus:0.00244847):0.00267126):0.00050872,urocyon_littoralis:0.00519099):0.04705468):0.02630353,manis_javanica:0.08232512);
+canis_lupus_dingo       genomes/canis_lupus_dingo.renamed.1000plus.fasta
+canis_lupus_dingo_alp   genomes/canis_lupus_dingo_alp.renamed.1000plus.fasta
+canis_lupus_familiaris  genomes/canis_lupus_familiaris.renamed.1000plus.fasta
+canis_lupus_orion       genomes/canis_lupus_orion.renamed.1000plus.fasta
+chrysocyon_brachyurus   genomes/chrysocyon_brachyurus.renamed.1000plus.fasta
+felis_catus     genomes/felis_catus.renamed.1000plus.fasta
+lycaon_pictus   genomes/lycaon_pictus.renamed.1000plus.fasta
+manis_javanica  genomes/manis_javanica.renamed.1000plus.fasta
+nyctereutes_procyonoides        genomes/nyctereutes_procyonoides.renamed.1000plus.fasta
+nyctereutes_procyonoides_china  genomes/nyctereutes_procyonoides_china.renamed.1000plus.fasta
+otocyon_megalotis       genomes/otocyon_megalotis.renamed.1000plus.fasta
+urocyon_littoralis      genomes/urocyon_littoralis.renamed.1000plus.fasta
+vulpes_corsac   genomes/vulpes_corsac.renamed.1000plus.fasta
+vulpes_ferrilata        genomes/vulpes_ferrilata.renamed.1000plus.fasta
+vulpes_lagopus  genomes/vulpes_lagopus.renamed.1000plus.fasta
+vulpes_vulpes   genomes/vulpes_vulpes.renamed.1000plus.fasta
+```
+
+**Output**: .hal file with the alignment 
+
+### V. Extraction of synteny blocks
+
+
+
+**Usage**:
+
+
+
+
+**Recommended CPU number** : 35
+**Recommended RAM per job** : Highly dependent on number of the genomes and size of chromosomes
+**Running time** : 12-24 h per genome of mammalian size
 
 
