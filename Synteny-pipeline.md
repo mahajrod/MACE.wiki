@@ -36,3 +36,8 @@ annotate_repeats_for_wga.py -i <input_fasta>  -s <taxon> -p <output_prefix> -t <
 
 Recommended CPU number: 40 
 **Running time** : for usual mammalian genome (2.5 Gbp) - 8-24 hours per genome, without Repeat masker - 2-4 h
+
+### III.  Reconstruct phylogenetic tree
+
+You could also use a precalculated tree. It should be a rooted and completely resolved (no three- or multifurcations) tree.
+Progressive Cactus in theory could work with not unresolved tree, but it will significantly increase running time. Cactus start from aligning adjacent leaves and reconstruct an ancestral genome, corresponding to closest node the internal node. If internal node has more than two descendant, it will do all-vs-all pairwise alignments before reconstruction. Next, procedure is repeated by following the tree till the root node. So for completely resolved tree with **N** leaves it will require **N-1** pairwise alignments, for completely unresolved - **N\*(N-1)/2**
