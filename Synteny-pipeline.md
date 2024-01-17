@@ -31,6 +31,7 @@ annotate_repeats_for_wga.py -i <input_fasta>  -s <taxon> -p <output_prefix> -t <
 ```
 
 **Options**:
+
     -s     -    taxa for RepeatMasker, for example, carnivora
 
 Recommended CPU number: 40 
