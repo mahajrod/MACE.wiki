@@ -7,12 +7,12 @@ Cactus-based pipeline for detection and visualization of synteny blocks via whol
 |-----| --- | --- | --- |
 | Windowmasker | conda | | part of blast package |
 | TRF | conda |||
-| RepeatMasker |||
-| Progressive Cactus| | | docker-based installation preffered |
+| RepeatMasker | conda ||
+| Progressive Cactus| | | docker-based installation prefered |
 | HalToolkit| conda | | |
-| MAVR | conda |||
-| MACE | conda |||
-| Chromodotter | conda|||
+| MAVR | conda || availavable from channel **mahajrod** |
+| MACE | conda || availavable from channel **mahajrod** |
+| Chromodotter | conda|| availavable from channel **mahajrod** |
 
 ## Stages:
 
@@ -25,8 +25,13 @@ Absolute minima is Windowmasker + TRF, but adding RepeatMasker is highly recomme
 
 MAVR package has a script which runs all three tools, converts and combines output of all three into gff and produces masked assembly.
 
-Usage:
+**Usage**:
+```
+annotate_repeats_for_wga.py -i <input_fasta>  -s <taxon> -p <output_prefix> -t <threads>
 ```
 
-```
-*Running time* : for usual mammalian genome (2.5 Gbp) - 8-24 hours per genome  
+**Options**:
+    -s     -    taxa for RepeatMasker, for example, carnivora
+
+Recommended CPU number: 40 
+**Running time** : for usual mammalian genome (2.5 Gbp) - 8-24 hours per genome, without Repeat masker - 2-4 h
