@@ -37,7 +37,9 @@ annotate_repeats_for_wga.py -i <input_fasta>  -s <taxon> -p <output_prefix> -t <
     -s     -    taxa for RepeatMasker, for example, carnivora
 
 **Recommended CPU number** : 40 
+
 **Running time** : for usual mammalian genome (2.5 Gbp) - 8-24 hours per genome, without Repeat masker - 2-4 h
+
 **Output**: masked .fasta
 
 ### III.  Reconstruct phylogenetic tree
@@ -108,6 +110,7 @@ I prefer to generate list of commands for each scaffold of query and then run it
 
 
 **Usage**:
+
 1. if you wish to run halSynteny in single threaded mode for all your input genomes one by one:
 ```
 > halsynteny_canidae2.cmds; 
@@ -165,7 +168,9 @@ parallel -j 35 < halsynteny_all_vs_all.cmds
 
 
 **Recommended CPU number** : 35+, for big alignments it is limited by the RAM
+
 **Recommended RAM per job** : Highly dependent on number of the genomes, size of chromosomes and phylogenetic distance between query and target
+
 **Running time** : highly depends on size of genomes, phylogenetic distance and query chromosome size.
 
 **Output**: .psl file with synteny blocks in case of unparalled run, or set of them if halSynteny was run on individual query scaffolds. Do not forget to merge them. Via *cat* for example
