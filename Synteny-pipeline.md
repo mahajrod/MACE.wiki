@@ -37,6 +37,7 @@ annotate_repeats_for_wga.py -i <input_fasta>  -s <taxon> -p <output_prefix> -t <
 
 **Recommended CPU number** : 40 
 **Running time** : for usual mammalian genome (2.5 Gbp) - 8-24 hours per genome, without Repeat masker - 2-4 h
+**Output**: masked .fasta
 
 ### III.  Reconstruct phylogenetic tree
 
