@@ -5,15 +5,16 @@ Cactus-based pipeline for detection and visualization of synteny blocks via whol
 ## Required software (might be incomplete)
 | Tools | Source | Description | Comment |
 |-----| --- | --- | --- |
-| Windowmasker | conda | | part of blast package |
-| TRF | conda | | |
-| RepeatMasker | conda | | |
-| BUSCOclade | github | | https://github.com/tomarovsky/BuscoClade |
-| Progressive Cactus| | | docker-based installation prefered |
-| HalToolkit| conda? | | |
-| MAVR | conda || availavable from channel **mahajrod** |
-| MACE | conda || availavable from channel **mahajrod** |
-| Chromodotter | conda|| availavable from channel **mahajrod** |
+| Windowmasker | conda | repeatmasking | part of blast package |
+| TRF | conda | repeatmasking | |
+| RepeatMasker | conda | repeatmasking | |
+| BUSCOclade | github | tree reconstruction | https://github.com/tomarovsky/BuscoClade |
+| Progressive Cactus | docker/github | WGA | docker-based installation preferred |
+| HalToolkit | cactus container/github/conda? | Synteny | maybe a bit painful for manual installation, but less than cactus|
+| MAVR | conda | wrapper scripts| available from channel **mahajrod** |
+| RouToolPa | conda | dependency of MAVR | available from channel **mahajrod** |
+| MACE | conda | visualization | available from channel **mahajrod** |
+| Chromodotter | conda | visualization | available from channel **mahajrod** |
 
 ## Stages:
 
