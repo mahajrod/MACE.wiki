@@ -58,9 +58,18 @@ Recommended CPU number: use cluster
     I recommend to run cactus on a single machine with 70+ CPUs. Theoretically,you could generate all the commands and then run them on cluster, but I know no successes on it. During run cactus does a lot of IO on disk, and for mammalian-sized genome it require around 1-1.5 Tb space. By default it uses system temp folder. So if your machine doesn't have enough space change it via environment variables. 
 
 **Usage**:
-   Docker image is highly recommended. It seems to be much faster than standalone cactus, and you will avoid all the dependency hell.
-   I prefer to open container in interactive mode and then run the cactus command manually. Additional advantage of the container is that also includes haltoolkit
 
+   Docker image is highly recommended. It seems to be much faster than standalone cactus, and you will avoid all the dependency hell.
+   I prefer to open container in interactive mode and then run the cactus command manually. Additional advantage of the container is that also includes haltoolkit.
+
+```
+
+docker run -v $(pwd):/data --rm -it quay.io/comparative-genomics-toolkit/cactus:v2.6.7
+cactus jobStore <config_file> <output_hal> --maxCores 100 --defaultMemory 10Gi --defaultDisk 20Gi --workDir ./tmp/ --logFile <logfile> --retryCount 10
+
+```
+**Recommended CPU number** : 70-100
+**Running time** : 12-24 h per genome of mammalian size
 
 
 
