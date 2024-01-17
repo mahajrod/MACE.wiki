@@ -49,7 +49,7 @@ Progressive Cactus in theory could work with not unresolved tree, but it will si
 
 **Recommended tool** : BUSCOclade. It is a snakemake pipeline, so it installs all dependencies automatically and is able to use cluster. Input is just a set of fasta files with the assemblies. For fast tree use mafft alignment mode, for more precise - prank, respectively.
 
-Recommended CPU number: use cluster 
+**Recommended CPU number** : use cluster 
 
 **Usage**:
 
