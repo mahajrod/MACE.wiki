@@ -4,6 +4,7 @@ Cactus-based pipeline for detection and visualization of synteny blocks via whol
 
 ## Required software (might be incomplete)
 | Tools | Source | Description | Comment |
+|-----| --- | --- | --- |
 | Windowmasker | | | |
 | TRF | |||
 | RepeatMasker |||
