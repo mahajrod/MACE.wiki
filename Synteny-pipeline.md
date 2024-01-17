@@ -8,6 +8,7 @@ Cactus-based pipeline for detection and visualization of synteny blocks via whol
 | Windowmasker | conda | repeatmasking | part of blast package |
 | TRF | conda | repeatmasking | |
 | RepeatMasker | conda | repeatmasking | |
+| bedtools | conda | applying masking to fasta | |
 | BUSCOclade | github | tree reconstruction | https://github.com/tomarovsky/BuscoClade |
 | Progressive Cactus | docker/github | WGA | docker-based installation preferred |
 | HalToolkit | cactus container/github/conda? | Synteny | maybe a bit painful for manual installation, but less than cactus|
