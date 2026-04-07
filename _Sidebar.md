@@ -11,3 +11,4 @@
 - [[Related pipelines]]
   - [Synteny](https://github.com/mahajrod/MACE/wiki/Synteny-pipeline)
 - [[Articles that used MACE]]
+- [[How to cite MACE]]
