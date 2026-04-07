@@ -17,6 +17,6 @@ TO BE ADDED
   - [[draw_coverage.py]]
   - [[draw_macrosynteny.py]]
   - [[draw_synteny.py]]
-- [[Examples]] 
 - [[Related pipelines]]
   - [[Synteny]]
+- [[Articles that used MACE]]
