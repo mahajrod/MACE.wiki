@@ -1,5 +1,5 @@
 ## MACE Wiki
 
 - [[Home]]
-  - [[Input formats]]
-  - [[Usage]]
+- [[Input formats]]
+- [[Usage]]
