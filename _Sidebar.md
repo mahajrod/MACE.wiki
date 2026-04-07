@@ -3,6 +3,10 @@
 - [[Home]]
 - [[Input formats]]
 - [[Usage]]
-- [[Examples]]
+  - [[draw_features.py]]
+  - [[draw_variant_window_densities.py]]
+  - [[draw_coverage.py]]
+  - [[draw_macrosynteny.py]]
+  - [[draw_synteny.py]]
 - [[Related pipelines]]
   - [Synteny](https://github.com/mahajrod/MACE/wiki/Synteny-pipeline)
