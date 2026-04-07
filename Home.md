@@ -12,6 +12,11 @@ TO BE ADDED
 # Wiki contents
 - [[Input formats]]
 - [[Usage]] 
+  - [[draw_features.py]]
+  - [[draw_variant_window_densities.py]]
+  - [[draw_coverage.py]]
+  - [[draw_macrosynteny.py]]
+  - [[draw_synteny.py]]
 - [[Examples]] 
 - [[Related pipelines]]
   - [[Synteny]]
