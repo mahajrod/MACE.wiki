@@ -20,3 +20,4 @@ TO BE ADDED
 - [[Related pipelines]]
   - [[Synteny]]
 - [[Articles that used MACE]]
+- [[How to cite MACE]]
