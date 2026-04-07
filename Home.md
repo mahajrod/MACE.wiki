@@ -1,7 +1,17 @@
-Welcome to the MACE wiki!
+<p align="center">
+  <h1 align="center">MACE wiki</h1>
+</p>
 
-Here you can find description of MACE related pipelines and associated tools
+<p align="center">
+  <i>Tool for visualization of chromosome tracks, synteny and genomic features</i>
+</p>
 
-# Pipelines
+# Overview
+
+# Wiki contents
+- [[Input formats]]
+- [[Main scripts]] 
+
+# Related pipelines
 
 [Synteny](https://github.com/mahajrod/MACE/wiki/Synteny-pipeline)
