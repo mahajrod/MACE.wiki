@@ -5,4 +5,4 @@
 - [[Usage]]
 - [[Examples]]
 - [[Related pipelines]]
-  -[[Synteny pipeline]]
+  - [[Synteny pipeline]]
