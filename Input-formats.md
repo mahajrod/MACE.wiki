@@ -61,6 +61,17 @@ Standard GFF format. Most MACE scripts use only coordinates. Comment lines are a
 
 _Example 1._
 ```
+HiC_scaffold_20	manual	gene	24429492	24429911	.	-	.	ID=PRM3;Name=PRM3
+HiC_scaffold_20	manual	transcript	24429492	24429911	.	-	.	ID=PRM3.t1;Parent=PRM3
+HiC_scaffold_20	manual	exon	24429492	24429911	.	-	.	ID=PRM3.t1.exon1;Parent=PRM3.t1
+HiC_scaffold_20	manual	CDS	24429577	24429855	.	-	.	ID=PRM3.t1.cds;Parent=PRM3.t1
+HiC_scaffold_20	manual	transcript	24429492	24429911	.	-	.	ID=PRM3.t2;Parent=PRM3
+HiC_scaffold_20	manual	exon	24429492	24429911	.	-	.	ID=PRM3.t2.exon1;Parent=PRM3.t2
+HiC_scaffold_20	manual	CDS	24429577	24429798	.	-	.	ID=PRM3.t2.cds;Parent=PRM3.t2
+HiC_scaffold_20	manual	gene	24431096	24431808	.	-	.	ID=PRM2;Name=PRM2
+HiC_scaffold_20	manual	transcript	24431096	24431808	.	-	.	ID=PRM2.t1;Parent=PRM2
+HiC_scaffold_20	manual	exon	24431096	24431808	.	-	.	ID=PRM2.t1.exon1;Parent=PRM2.t1
+HiC_scaffold_20	manual	CDS	24431256	24431711	.	-	.	ID=PRM2.t1.cds;Parent=PRM2.t1
 ```
 
 3. **GTF**. 
@@ -69,6 +80,9 @@ Standard GTF format. Most MACE scripts use only coordinates. Comment lines are a
 
 _Example 1._
 ```
+FNWR01000043.1	exonerate:protein2genome:local	gene	5299527	5336330	4100	-	.	gene_id GEN00000001;sequence BAE53380.1;gene_orientation +
+FNWR01000043.1	exonerate:protein2genome:local	cds	5336145	5336330	.	-	.	gene_id GEN00000001 ; transcript_id GEN00000001 ; 
+FNWR01000043.1	exonerate:protein2genome:local	exon	5336145	5336330	.	-	.	gene_id GEN00000001 ; transcript_id GEN00000001 ; insertions 0 ; deletions 0
 ```
 
 4. **VCF**. 
