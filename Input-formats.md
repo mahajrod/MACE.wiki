@@ -24,7 +24,7 @@ _*** Comment symbol, comment line should start from it_
 
 ## Derivative or MACE-specific formats
 
-| Format | Parent | Code* | Extension | Header** | Comment*** | Input for | Columns |  Description | Source |
+| Format | Parent | Code* | Extension | Header** | CS*** | Input for | Columns |  Description | Source |
 | :----: | :----: | :---: | :-------: | :------: | :--------: | :-------: | :-----: | :---------: | :----: |
 | Colored BED | BED | bed_colored | .color.bed | No | No | draw_features.py | 4 | The forth column contains color code | MACE |
 | BED track | BED | bed_track | .track.bed | No | No | draw_features.py | 5 | The forth and fifth columns contains numerical value and color code | MACE |
@@ -36,30 +36,152 @@ _*** Comment symbol, comment line should start from it_
 
 # Examples
 ## General formats
-1. **BED**.
-All columns except first three are ignored. Comment lines are allowed and must start from '#'. NO HEADER ALLOWED!
+1. **BED**. 
 
-2. **GFF**. Only coordinates are used. Comment lines are allowed and must start from '#'.\n"
+Most MACE scripts use only first three (coordinate) columns: scaffold_id, start and end. Comment lines are allowed and must start from '#'. NO HEADER ALLOWED! This format uses zero-based and right-open interval coordinate system similar to those used in Python.
 
-3. **GTF**. Only coordinates are used. Comment lines are allowed and must start from '#'.\n"
+_Example 1._
+```
+scaf_1	7400000	8850000
+scaf_1	9210000	9410000
+scaf_1	9710000	12950000
+scaf_2	90710000	102950000
+```
+_Example 2._
+```
+scaf_1	7400000	8850000	1450000	+
+scaf_1	9210000	9410000	200000	-
+scaf_1	9710000	12950000	3240000	-
+scaf_2	90710000	102950000	102950000	+
+```
 
-4. **VCF**.
+2. **GFF**. 
 
-5. **BLAST6**.
-  BLAST output 6 format.
+Standard GFF format. Most MACE scripts use only coordinates. Comment lines are allowed and must start from '#'. This format uses one-based and closed interval coordinate system
 
-6. **BLAST6**.
+_Example 1._
 
-5. **PSL**.
+3. **GTF**. 
 
-7. **Table** or *tsv with header* A tab separated table WITH a header line. Scaffold, start and end columns must be set via script options.
+Standard GTF format. Most MACE scripts use only coordinates. Comment lines are allowed and must start from '#'. This format uses one-based and closed interval coordinate system
+
+_Example 1._
+
+4. **VCF**. 
+
+Standard VCF format. Most MACE scripts use only coordinates. Comment lines are allowed and must start from '#'. This format uses one-based and closed interval coordinate system.
+
+_Example 1._
+```
+##fileformat=VCFv4.2
+##contig=<ID=ptg000001l,length=113954112>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	default
+ptg000001l	6149	.	G	C	4.9	PASS	.	GT:GQ:DP:AD:VAF:PL	0/1:4:13:9,4:0.307692:2,0,6
+ptg000001l	63238402	.	T	TTA	28.2	PASS	.	GT:GQ:DP:AD:VAF:MID:PL	0/1:28:36:18,13:0.361111:small_model:28,0,43
+ptg000001l	63239090	.	G	T	40.5	PASS	.	GT:GQ:DP:AD:VAF:MID:PL	0/1:40:35:15,20:0.571429:small_model:40,0,48
+ptg000001l	63239415	.	C	T	39.3	PASS	.	GT:GQ:DP:AD:VAF:MID:PL	0/1:38:34:14,20:0.588235:small_model:39,0,44
+
+```
+
+5. **BLAST6**. BLAST output 6 format.
+
+_Example 1._
+
+6. **Table** or *tsv with header*. 
+
+A flexible tab separated table WITH a header line. Scaffold, start and end columns must be set via script options. Coordinate system can be either zero-based (with right-open intervals) or one-based (with closed intervals). MACE scripts by default assume zero-based coordinate system, for one-based system set corresponding option.
+
+_Example 1._
+
+```
+source	scaffold	start	end	level
+annotation	scaf_1	7400000	8850000	23.4
+roh	scaf_1	9210000	9410000	5	blue
+prediction	scaf_1	9710000	12950000	1.3
+prediction	scaf_2	90710000	102950000	7.9
+```
+
+7. **PSL**.
+
+Standard PSL format.
+
 
 ## Derivative or MACE-specific formats
 
-1. **Colored BED**. BED format with four columns: 'scaffold', 'start', 'end', 'color'. Comment lines are not allowed. NO HEADER!
-2. **BED track**. BED format with five columns: 'scaffold', 'start', 'end', 'value', 'color'. Comment lines are not allowed. NO HEADER!
-3. **BED with header**. 'BED' format without track lines, but WITH a header line. Not a true BED!
-4. **BedGraph**. A synonym to 'bed'. Fourth column of bedgraph is ignored.
-5. **Colored BedGraph**. A synonym to '**BED track**'.
-6. **Colored table**. A tab separated table with a header line. Scaffold, start, end and color columns must be set via script options.
-7. **Colored BLAST6**. BLAST tab6 format with header and additional color column. Set color column via script options. Names of other columns are ignored
+1. **Colored BED**. 
+
+BED format with four columns: 'scaffold', 'start', 'end', 'color'. Comment lines are not allowed. NO HEADER!
+
+_Example 1._
+```
+scaf_1	7400000	8850000	white
+scaf_1	9210000	9410000	blue
+scaf_1	9710000	12950000	#F54927
+scaf_2	90710000	102950000	#25A97C
+```
+
+2. **BED track**. 
+
+BED format with five columns: 'scaffold', 'start', 'end', 'value', 'color'. Comment lines are not allowed. NO HEADER!
+
+_Example 1._
+```
+scaf_1	7400000	8850000	23.4	white
+scaf_1	9210000	9410000	5	blue
+scaf_1	9710000	12950000	1.3	#F54927
+scaf_2	90710000	102950000	7.9	#25A97C
+```
+
+3. **BED with header**. 
+
+'BED' format without track lines, but WITH a header line. Not a true BED!
+
+_Example 1._
+```
+scaffold	start	end	value	strand
+scaf_1	7400000	8850000	23.4	+
+scaf_1	9210000	9410000	5	+
+scaf_1	9710000	12950000	1.3	-
+scaf_2	90710000	102950000	7.9	+
+```
+
+4. **BedGraph**. 
+
+_Example 1._
+```
+scaf_1	7400000	8850000	23.4
+scaf_1	9210000	9410000	5
+scaf_1	9710000	12950000	1.3
+scaf_2	90710000	102950000	7.9
+```
+
+5. **Colored BedGraph**. 
+
+A synonym to '**BED track**'.
+
+_Example 1._
+```
+scaf_1	7400000	8850000	23.4	white
+scaf_1	9210000	9410000	5	blue
+scaf_1	9710000	12950000	1.3	#F54927
+scaf_2	90710000	102950000	7.9	#25A97C
+```
+
+6. **Colored table**. 
+
+A tab separated table with a header line. Scaffold, start, end and color columns must be set via script options.
+
+_Example 1._
+```
+source	scaffold	start	end	level	coloration
+annotation	scaf_1	7400000	8850000	23.4	white
+roh	scaf_1	9210000	9410000	5	blue
+prediction	scaf_1	9710000	12950000	1.3	#F54927
+prediction	scaf_2	90710000	102950000	7.9	#25A97C
+```
+
+7. **Colored BLAST6**. 
+
+BLAST tab6 format with header and additional color column. Set color column via script options. Names of other columns are ignored
+
+_Example 1._
