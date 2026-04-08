@@ -60,12 +60,16 @@ scaf_2	90710000	102950000	102950000	+
 Standard GFF format. Most MACE scripts use only coordinates. Comment lines are allowed and must start from '#'. This format uses one-based and closed interval coordinate system
 
 _Example 1._
+```
+```
 
 3. **GTF**. 
 
 Standard GTF format. Most MACE scripts use only coordinates. Comment lines are allowed and must start from '#'. This format uses one-based and closed interval coordinate system
 
 _Example 1._
+```
+```
 
 4. **VCF**. 
 
@@ -86,6 +90,8 @@ ptg000001l	63239415	.	C	T	39.3	PASS	.	GT:GQ:DP:AD:VAF:MID:PL	0/1:38:34:14,20:0.5
 5. **BLAST6**. BLAST output 6 format.
 
 _Example 1._
+```
+```
 
 6. **Table** or *tsv with header*. 
 
@@ -105,7 +111,9 @@ prediction	scaf_2	90710000	102950000	7.9
 
 Standard PSL format.
 
+```
 
+```
 ## Derivative or MACE-specific formats
 
 1. **Colored BED**. 
@@ -185,3 +193,5 @@ prediction	scaf_2	90710000	102950000	7.9	#25A97C
 BLAST tab6 format with header and additional color column. Set color column via script options. Names of other columns are ignored
 
 _Example 1._
+```
+```
