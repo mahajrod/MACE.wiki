@@ -1,6 +1,6 @@
 # Input formats
 
-MACE scripts can accept various formats as an input, and it vary from script to script. For a particular list of allowed inputs for a specific script check _Format Overview_ paragraph of a script's help message. 
+MACE scripts can accept various formats as an input, and it vary from script to script. For a particular list of allowed inputs for a specific script check the paragraph below or a script's help message. 
 
 # Format overview
 
