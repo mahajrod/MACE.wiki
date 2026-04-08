@@ -14,7 +14,7 @@ MACE scripts can accept various formats as an input, and it vary from script to 
 | VCF | vcf | .vcf | Yes | # | draw_variant_window_densities.py |  |
 | BLAST6 | blast6 | .blast6 | No | # | draw_features.py |  |
 | Table | table | .tsv, .tbl | Yes | # | draw_features.py |  |
-| PSL | psl | .psl | Yes | # | draw_synteny.py, draw_macrosynteny.py |  |
+| PSL | psl | .psl | No | # | draw_synteny.py, draw_macrosynteny.py |  |
 
 _* code of format used in script options_
 
