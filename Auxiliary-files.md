@@ -2,11 +2,14 @@
 
 MACE script often require or allow an option to use various auxiliary files. They allow to provide addition information, filter input, or adjust visualization.
 
-# List of auxiliary files
+# List of MACE auxiliary files
 
 | File type | Extension | Format | Header* | CS** | Description |
 | :-------: | :-------: | :----: | :-----: | :--: | :---------: |
 | length file | .len | TSV | No | # | Two column ('scaffold_id' and 'length' ) tab-separated file. NO HEADER. |
+| syn file | .syn | TSV | NO | # | Two ('scaffold_id' and 'length' ) or more column  tab-separated file. If it contains more than two columns, indexes (0-based) of columns containing scaffold ids must be set via script options. NO HEADER. |
+| whitelist | .whitelist | ID | NO | # | One column file with ids of scaffolds from a whitelist (one scaffold per line). Always must contain original ids of scaffolds even if synonym file is set |
+| orderlist | .orderlist | ID | NO | # | One column file with ordered ids of scaffolds (one scaffold per line). Scaffolds from whitelist absent in the orderlist are drawn last. If synonym file is set, orderlist MUST contain renamed ids of scaffolds |
 | centromere bed | .centromere.bed | BED | No | # | Three column BED file. Provides coordinates of centromeres. NO HEADER. |
 | highlight bed | .highlight.bed | bed_colored | No | No | Four column BED file with fourth column containing color. NO HEADER. NO COMMENT LINES. |
 | masking file | .mask.bed | BED | No | # | Three column BED file with masked regions |
