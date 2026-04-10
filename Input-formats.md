@@ -17,7 +17,9 @@ MACE scripts can accept various formats as an input, and it vary from script to 
 | PSL | psl | .psl | No | # | draw_synteny.py, draw_macrosynteny.py |  |
 
 _* code of format used in script options_
+
 _** Allowed or not_
+
 _*** Comment symbol, comment line should start from it_
 
 ## Derivative or MACE-specific formats
@@ -33,7 +35,9 @@ _*** Comment symbol, comment line should start from it_
 | Colored BLAST6 | BLAST6 | blast6_colored | .color.blast6 | Yes | # | draw_features.py | ~ | BLAST6 format with header and color column. | MACE |
 
 _* code of format used in script options_
+
 _** Allowed or not_
+
 _*** Comment symbol, comment line should start from it_
 
 # Examples
