@@ -17,7 +17,9 @@ MACE script often require or allow an option to use various auxiliary files. The
 | highlight bed | .highlight.bed | bed_colored | No | No | Four column BED file with fourth column containing color. NO HEADER. NO COMMENT LINES. |
 | masking file | .mask.bed | BED | No | # | Three column BED file with masked regions |
 | masking bedgraph | .mask.bedgraph | BEDgraph | No | # | Bedgraph file with counts of masked bases for each window |
-| coverage bedgraph | .coverage.bedgraph | BEDgraph | No | # | Bedgraph file with mean or median coverage for each window |
+| coverage bedgraph | .coverage | BEDgraph | No | # | Bedgraph file with **mean or median** coverage for each window |
+| mean coverage bedgraph | .mean.coverage | BEDgraph | No | # | Bedgraph file with **mean**  coverage for each window |
+| median coverage bedgraph | .median.coverage | BEDgraph | No | # | Bedgraph file with **median** coverage for each window |
 | legend file | .legend | TSV | No | No | Two column ('legend text' and 'color') tab-separated file. NO HEADER. NO COMMENT LINES. |
 | horizontal track subgroup file ||||| NOT IMPLEMENTED YET |
 | vertical track group file ||||| NOT IMPLEMENTED YET |
