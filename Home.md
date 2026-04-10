@@ -11,6 +11,7 @@ TO BE ADDED
 
 # Wiki contents
 - [[Input formats]]
+- [[Auxiliary files]]
 - [[Usage]] 
   - [[draw_features.py]]
   - [[draw_variant_window_densities.py]]
