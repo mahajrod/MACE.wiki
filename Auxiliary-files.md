@@ -3,7 +3,9 @@
 MACE script often require or allow an option to use various auxiliary files. They provider an opportunity to include addition information, filter input, or adjust visualization.
 
 # List of MACE auxiliary files
-## **General files**
+<p align="center">
+  <h2 align="center">General files</h1>
+</p>
 
 | File type | Extension | Format | Header* | CS** | Description |
 | :-------: | :-------: | :----: | :-----: | :--: | :---------: |
@@ -24,7 +26,10 @@ MACE script often require or allow an option to use various auxiliary files. The
 | vertical track group file ||||| NOT IMPLEMENTED YET |
 | horizontal track group file ||||| NOT IMPLEMENTED YET |
 
-## **Synteny related files**
+<p align="center">
+  <h2 align="center">Synteny related files</h1>
+</p>
+
 | File type | Extension | Format | Header* | CS** | Description |
 | :-------: | :-------: | :----: | :-----: | :--: | :---------: |
 | queryswitchstrandlist | .queryswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, queryswitchstrandlist MUST contain renamed ids of scaffolds |
