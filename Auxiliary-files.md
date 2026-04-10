@@ -21,3 +21,7 @@ MACE script often require or allow an option to use various auxiliary files. The
 | horizontal track subgroup file ||||| NOT IMPLEMENTED YET |
 | vertical track group file ||||| NOT IMPLEMENTED YET |
 | horizontal track group file ||||| NOT IMPLEMENTED YET |
+
+_* Allowed or not_
+
+_** Comment symbol, comment line should start from it_
