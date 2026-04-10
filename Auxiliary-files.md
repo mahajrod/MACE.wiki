@@ -3,6 +3,7 @@
 MACE script often require or allow an option to use various auxiliary files. They provider an opportunity to include addition information, filter input, or adjust visualization.
 
 # List of MACE auxiliary files
+## **General files**
 
 | File type | Extension | Format | Header* | CS** | Description |
 | :-------: | :-------: | :----: | :-----: | :--: | :---------: |
@@ -11,8 +12,6 @@ MACE script often require or allow an option to use various auxiliary files. The
 | whitelist | .whitelist | ID | No | # | One column file with ids of scaffolds from a whitelist (one scaffold per line). Always must contain original ids of scaffolds even if synonym file is set |
 | orderlist | .orderlist | ID | No | # | One column file with ordered ids of scaffolds (one scaffold per line). Scaffolds from whitelist absent in the orderlist are drawn last. If synonym file is set, orderlist MUST contain renamed ids of scaffolds |
 | invertlist | .invertlist | ID | No | # | One column file with ids of scaffolds to invert on the plot (one scaffold per line). If synonym file is set, invertlist MUST contain renamed ids of scaffolds |
-| queryswitchstrandlist | .queryswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, queryswitchstrandlist MUST contain renamed ids of scaffolds |
-| targetswitchstrandlist | .targetswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, targetswitchstrandlist MUST contain renamed ids of scaffolds |
 | centromere bed | .centromere.bed | BED | No | # | Three column BED file. Provides coordinates of centromeres. NO HEADER. |
 | highlight bed | .highlight.bed | bed_colored | No | No | Four column BED file with fourth column containing color. NO HEADER. NO COMMENT LINES. |
 | masking file | .mask.bed | BED | No | # | Three column BED file with masked regions |
@@ -24,6 +23,12 @@ MACE script often require or allow an option to use various auxiliary files. The
 | horizontal track subgroup file ||||| NOT IMPLEMENTED YET |
 | vertical track group file ||||| NOT IMPLEMENTED YET |
 | horizontal track group file ||||| NOT IMPLEMENTED YET |
+
+## **Synteny related files**
+| File type | Extension | Format | Header* | CS** | Description |
+| :-------: | :-------: | :----: | :-----: | :--: | :---------: |
+| queryswitchstrandlist | .queryswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, queryswitchstrandlist MUST contain renamed ids of scaffolds |
+| targetswitchstrandlist | .targetswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, targetswitchstrandlist MUST contain renamed ids of scaffolds |
 
 _* Allowed or not_
 
