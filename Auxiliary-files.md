@@ -1,6 +1,6 @@
 # Auxiliary files
 
-MACE script often require or allow an option to use various auxiliary files. They provider an opportunity to include addition information, filter input, or adjust visualization.
+MACE scripts often require or allow an option to use various auxiliary files. They provider an opportunity to include addition information, filter input, or adjust visualization.
 
 # List of MACE auxiliary files
 <p align="center">
