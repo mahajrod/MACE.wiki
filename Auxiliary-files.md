@@ -21,7 +21,7 @@ MACE scripts often require or allow an option to use various auxiliary files. Th
 | coverage bedgraph | .cov | BEDgraph | No | # | Bedgraph file with **mean or median** coverage for each window |
 | mean coverage bedgraph | .mean.cov | BEDgraph | No | # | Bedgraph file with **mean**  coverage for each window |
 | median coverage bedgraph | .median.cov | BEDgraph | No | # | Bedgraph file with **median** coverage for each window |
-| legend file | .legend | TSV | No | No | Two column ('legend text' and 'color') tab-separated file. NO HEADER. NO COMMENT LINES. |
+| legend file | .legend | TSV | No | No | Two column ('entry' and 'color') tab-separated file. NO HEADER. NO COMMENT LINES. |
 | horizontal track subgroup file ||||| NOT IMPLEMENTED YET |
 | vertical track group file ||||| NOT IMPLEMENTED YET |
 | horizontal track group file ||||| NOT IMPLEMENTED YET |
@@ -32,9 +32,9 @@ MACE scripts often require or allow an option to use various auxiliary files. Th
 
 | File type | Extension | Format | Header* | CS** | Description |
 | :-------: | :-------: | :----: | :-----: | :--: | :---------: |
-| queryswitchstrandlist | .queryswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, queryswitchstrandlist MUST contain renamed ids of scaffolds |
-| targetswitchstrandlist | .targetswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, targetswitchstrandlist MUST contain renamed ids of scaffolds |
-
+| query switch strand list | .queryswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, queryswitchstrandlist MUST contain renamed ids of scaffolds |
+| target switch strand list | .targetswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, targetswitchstrandlist MUST contain renamed ids of scaffolds |
+| scaffold color list | .scaffold.color | TSV | No | No | Two column ('scaffold' and 'color') tab-separated file. NO HEADER. NO COMMENT LINES. |
 _* Allowed or not_
 
 _** Comment symbol, comment line should start from it_
