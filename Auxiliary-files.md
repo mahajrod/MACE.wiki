@@ -35,6 +35,7 @@ MACE scripts often require or allow an option to use various auxiliary files. Th
 | query switch strand list | .queryswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, queryswitchstrandlist MUST contain renamed ids of scaffolds |
 | target switch strand list | .targetswitchstrandlist | ID | No | # | One column file with ids of query scaffolds to invert during calculation of synteny type (one scaffold per line). Selected scaffold are NOT inverted on the plot. If synonym file is set, targetswitchstrandlist MUST contain renamed ids of scaffolds |
 | scaffold color list | .scaffold.color | TSV | No | No | Two column ('scaffold' and 'color') tab-separated file. NO HEADER. NO COMMENT LINES. |
+
 _* Allowed or not_
 
 _** Comment symbol, comment line should start from it_
