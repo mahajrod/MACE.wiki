@@ -43,10 +43,10 @@ draw_features.py -i input/common.records_header.bed -n input/common.scaffold.len
 ## Example A6. 'BED' file with header as input but parsed as a table format (tsv file with header)...
 ```bash
 draw_features.py -i input/common.records_header.bed -n input/common.scaffold.len -t table -o example_A6 \
-           --scaffold_column_name scaffold --start_column_name start --end_column_name end  \
-           --hide_track_label --rounded  --scaffold_syn_file input/common.scaffold.syn \
-           --syn_file_key_column 0 --syn_file_value_column 1 \
-           --output_formats png
+                 --scaffold_column_name scaffold --start_column_name start --end_column_name end  \
+                 --hide_track_label --rounded  --scaffold_syn_file input/common.scaffold.syn \
+                 --syn_file_key_column 0 --syn_file_value_column 1 \
+                 --output_formats png
 ```
 ## Example A7. Syn file and centromere bed...
 ```bash
@@ -59,11 +59,11 @@ draw_features.py -i input/common.records.bed -n input/common.scaffold.len -t bed
 ## Example A8. Syn file, centromere bed and orderlist...
 ```bash
 draw_features.py -i input/common.records.bed -n input/common.scaffold.len -t bed \
-           --centromere_bed input/common.scaffold.centromere.bed -o example_A8 \
-           --hide_track_label --rounded  --scaffold_syn_file input/common.scaffold.syn \
-           --syn_file_key_column 0 --syn_file_value_column 1 \
-           --scaffold_orderlist input/example_A8.scaffold.orderlist \
-           --output_formats png
+                 --centromere_bed input/common.scaffold.centromere.bed -o example_A8 \
+                 --hide_track_label --rounded  --scaffold_syn_file input/common.scaffold.syn \
+                 --syn_file_key_column 0 --syn_file_value_column 1 \
+                 --scaffold_orderlist input/example_A8.scaffold.orderlist \
+                 --output_formats png
 ```
 ## Example A9. Syn file, centromere bed, orderlist and whitelist (A9)...
 ```bash
