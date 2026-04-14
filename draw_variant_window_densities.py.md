@@ -116,5 +116,5 @@ draw_variant_window_densities.py -i input/common.data.track.bed \
 ```
 <img width="3058" alt="example_B7" src="https://github.com/user-attachments/assets/0db9e220-1116-405f-ace2-ffffc0fd1513" />
 
-# Reference
+# References
 1. Tomarovsky AA, Totikov AA, Bulyonkova TM, Perelman PL, Abramov AV, Serdyukova NA, ..., and Kliver S. 2026. Genomics of Sable (_Martes zibellina_) × Pine Marten (_Martes martes_) Hybridization. _Genome Biol Evol_ 18:evag018. https://doi.org/10.1093/gbe/evag018
