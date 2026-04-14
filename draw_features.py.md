@@ -1,7 +1,7 @@
 # Description
 <p align="center">
     <img src="https://github.com/user-attachments/assets/0a3c059e-d7a2-42eb-b0f3-989368771090" width="600"><br>
-<em>Main example: Runs of homozigosity for Martes zibelina (sable) individual 10xmzib. From Tomarovsky et al, 2026.  </em>
+<em><b>Main example</b>: Runs of homozigosity for Martes zibelina (sable) individual 10xmzib. From Tomarovsky et al, 2026.  </em>
 </p>
 
 
@@ -111,3 +111,6 @@ draw_features.py -i input/common.records.bed -n input/common.scaffold.len -t bed
                  --output_formats png
 ```
 <img width="2593" alt="example_A10" src="https://github.com/user-attachments/assets/c84550bc-9315-4b47-81a0-543d847fc57f" />
+
+# References
+1. Tomarovsky AA, Totikov AA, Bulyonkova TM, Perelman PL, Abramov AV, Serdyukova NA, ..., and Kliver S. 2026. Genomics of Sable (_Martes zibellina_) × Pine Marten (_Martes martes_) Hybridization. _Genome Biol Evol_ 18:evag018. https://doi.org/10.1093/gbe/evag018
