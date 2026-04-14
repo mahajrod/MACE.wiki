@@ -5,14 +5,12 @@
 
 
 # Examples
-## Example A1.
-Simple command for BED file as an input...
+## Example A1. Simple command for BED file as an input...
 ```bash
 draw_features.py -i input/common.records.bed -n input/common.scaffold.len -t bed -o example_A1 \
                  --output_formats png
 ```
-## Example A2. 
-Hide track labels...
+## Example A2. Hide track labels...
 ```bash
 draw_features.py -i input/common.records.bed -n input/common.scaffold.len -t bed -o example_A2 \
                  --hide_track_label \
@@ -25,8 +23,7 @@ draw_features.py -i input/common.records.bed -n input/common.scaffold.len -t bed
                  --hide_track_label --rounded \
                  --output_formats png
 ```
-## Example A4. 
-Hidden track labels, rounded ends of chromosomes, and renamed chromosomes...
+## Example A4. Hidden track labels, rounded ends of chromosomes, and renamed chromosomes...
 ```bash
 draw_features.py -i input/common.records.bed -n input/common.scaffold.len -t bed -o example_A4 \
                  --hide_track_label --rounded  --scaffold_syn_file input/common.scaffold.syn \
