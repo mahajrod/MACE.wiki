@@ -1,7 +1,7 @@
 # Description
 <p align="center">
     <img src="https://github.com/user-attachments/assets/5380a5a0-3fb9-4698-b18d-f8925b536401" width="900"><br>
-<em><b>Published example</b>: Runs of homozigosity for Martes zibelina (sable) individual 10xmzib. From Tomarovsky et al, 2026.  </em>
+<em><b>Published example</b>: Density of heterozygous SNPs for kidas (Martes zibelina x Martes martes) individual T87. From Tomarovsky et al, 2026.   </em>
 </p>
 
 # Options
