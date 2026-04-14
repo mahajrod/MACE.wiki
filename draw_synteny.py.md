@@ -12,7 +12,7 @@
 # Examples
 ## Example A1. Synteny between single query and reference...
 ```bash
-draw_synteny.py -i ../../../common_files/martes_synteny/ --synteny_format psl \
+draw_synteny.py -i input/ --synteny_format psl \
                 -o example_A1 --output_formats png \
                 --reference MFOI --query_orderlist MZIB \
                 --use_original_colors --rounded --stranded --hide_track_label
@@ -21,7 +21,7 @@ draw_synteny.py -i ../../../common_files/martes_synteny/ --synteny_format psl \
 
 ## Example A2. Synteny between multiple queries and reference...
 ```bash
-draw_synteny.py -i ../../../common_files/martes_synteny/ --synteny_format psl \
+draw_synteny.py -i input/ --synteny_format psl \
                 -o example_A2 --output_formats png \
                 --reference MFOI --query_orderlist MZIB,MMAR,MFLA \
                 --use_original_colors --rounded --stranded
