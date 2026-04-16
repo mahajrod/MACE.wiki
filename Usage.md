@@ -1,9 +1,9 @@
 # Usage
 
 # Example data
-All examples provided below are available from MACE/examples/ and all the related data is embedded in the MACE.
+All examples described below are available from _examples/_ folder and all the related data is embedded in the MACE.
 
-Just navigate to the subfolder of the particular example (MACE/examples/main_scripts/draw_features/example_A) and run _./CMDs.bash_
+Just navigate to the subfolder of the particular example (examples/main_scripts/draw_features/example_A) and run _./CMDs.bash_
 
 # Examples:
 **Main scripts**:
