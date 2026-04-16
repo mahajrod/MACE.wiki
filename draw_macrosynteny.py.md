@@ -11,7 +11,7 @@
 
 
 # Examples
-## Example A1. Basic example. Plot is controlled by files from the input/martes_data...
+## Example A1. Basic example. Plot is controlled by files from the input folder...
 ```bash
 draw_macrosynteny.py -i input/martes_data --genome_orderlist MZIB,MMAR,MFOI,MFLA  \
                      -o example_A1 \
