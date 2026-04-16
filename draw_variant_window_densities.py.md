@@ -116,5 +116,22 @@ draw_variant_window_densities.py -i input/common.data.track.bed \
 ```
 <img width="3058" alt="example_B7" src="https://github.com/user-attachments/assets/0db9e220-1116-405f-ace2-ffffc0fd1513" />
 
+## Example_B8. Additional height for the plot ...
+```bash
+draw_variant_window_densities.py -i input/common.data.track.bed \
+    -t bedgraph -l 'SNP Densities' --colormap jet  \
+    --centromere_bed input/common.scaffold.centromere.bed \
+    --scaffold_syn_file input/common.scaffold.syn --syn_file_key_column 0 --syn_file_value_column 1 \
+    -n input/common.scaffold.len --scaffold_whitelist input/example_B8.scaffold.whitelist \
+    --scaffold_orderlist input/example_B8.scaffold.orderlist \
+    --hide_track_label --rounded \
+    -o example_B8 \
+    --output_formats png \
+    --figure_header_height 2
+```
+<img width="3058" alt="example_B8" src="https://github.com/user-attachments/assets/8a49bad6-911d-442e-bdca-ecff488f3b22" />
+
+
+
 # References
 1. Tomarovsky AA, Totikov AA, Bulyonkova TM, Perelman PL, Abramov AV, Serdyukova NA, ..., and Kliver S. 2026. Genomics of Sable (_Martes zibellina_) × Pine Marten (_Martes martes_) Hybridization. _Genome Biol Evol_ 18:evag018. https://doi.org/10.1093/gbe/evag018
