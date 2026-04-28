@@ -24,7 +24,7 @@ draw_macrosynteny.py -i input/martes_data --genome_orderlist MZIB,MMAR,MFOI,MFLA
 ```
 <img width="1748" alt="example_A1" src="https://github.com/user-attachments/assets/165aebdc-95ce-4a5f-a733-24229f5266c1" />
 
-## Example A2. Plot is mostly controlled by a config file. orderlist, invertlist, targetstrandswitchlist and querystrandswitchlis are ignored...
+## Example A2. Plot is mostly controlled by a config file. orderlist, invertlist, targetstrandswitchlist and querystrandswitchlist are ignored...
 ```bash
 draw_macrosynteny.py -i input/martes_data --genome_orderlist MZIB,MMAR,MFOI,MFLA  \
                      --genome_config input/example_A2.conf \
